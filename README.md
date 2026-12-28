@@ -8,7 +8,7 @@ Material docente y estudiantil en desarrollo. El programa oficial rige los conte
 
 | Clase | Tema | Fuente | PDF |
 |---|---|---|---|
-| 01 | Vectores en el plano y espacio | [LaTeX](clases/unidad_01/c01/presentacion.tex) | [PDF generado por CI, cuando esté disponible](material_compilado/presentaciones/c01.pdf) |
+| 01 | Vectores en el plano y espacio | [LaTeX](clases/unidad_01/c01/presentacion.tex) | [PDF](material_compilado/presentaciones/c01.pdf) |
 
 - [Planificación semanal](planificacion/contenidos.md)
 - [Convenciones de elaboración](AGENTS.md)
