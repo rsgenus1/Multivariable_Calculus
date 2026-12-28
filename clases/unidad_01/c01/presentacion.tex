@@ -1,0 +1,398 @@
+\input{plantillas/beamer/base.tex}
+\title[Clase 01]{Clase 01: Vectores en el plano y en el espacio}
+\begin{document}
+\Actividad{0}{tema}
+\begin{frame}\titlepage\end{frame}
+\Actividad{0}{tema}
+\begin{frame}{¿Cómo describir un desplazamiento en el espacio?}
+\begin{columns}[T]
+\column{.56\textwidth}
+Un robot se mueve desde \(P=(1,2,0)\) hasta \(Q=(4,3,2)\), en metros.
+\begin{itemize}
+\item ¿Cómo expresar el desplazamiento?
+\item ¿Qué distancia separa ambos puntos?
+\item ¿Cuánto del desplazamiento ocurre en una dirección determinada?
+\end{itemize}
+Hoy aprenderemos a responder estas preguntas con vectores, normas y proyecciones.
+\column{.39\textwidth}
+\begin{tikzpicture}[scale=.82,x={(1cm,0cm)},y={(.55cm,.34cm)},z={(0cm,.9cm)}]
+\draw[eje,->] (0,0,0)--(4.8,0,0) node[right]{$x$};
+\draw[eje,->] (0,0,0)--(0,4,0) node[above right]{$y$};
+\draw[eje,->] (0,0,0)--(0,0,3.1) node[above]{$z$};
+\draw[guia] (4,3,0)--(4,3,2);
+\fill[AzulDato] (1,2,0) circle (2pt) node[below]{$P$};
+\fill[AzulDato] (4,3,2) circle (2pt) node[above]{$Q$};
+\draw[->,very thick,Acento] (1,2,0)--(4,3,2) node[midway,above left]{$\overrightarrow{PQ}$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\Actividad{5}{tema}
+\begin{frame}{Puntos y vectores}
+Un punto indica una posición. Un vector representa un desplazamiento, con magnitud, dirección y sentido.
+\[
+P=(p_1,p_2,p_3),\quad Q=(q_1,q_2,q_3),\qquad
+\overrightarrow{PQ}=\langle q_1-p_1,q_2-p_2,q_3-p_3\rangle.
+\]
+\begin{columns}[T]
+\column{.53\textwidth}
+En \(\R^2\) usamos dos componentes; en \(\R^3\), tres.
+Dos vectores son iguales si tienen las mismas componentes, aunque se dibujen con distintos puntos de partida.
+\column{.42\textwidth}
+\begin{tikzpicture}[scale=.82]
+\draw[eje,->] (-.2,0)--(5,0) node[right]{$x$};
+\draw[eje,->] (0,-.2)--(0,3.3) node[above]{$y$};
+\draw[very thick,->,AzulDato] (0,0)--(2,1) node[above]{$\vect v$};
+\draw[very thick,->,AzulDato] (2,1.8)--(4,2.8) node[above]{$\vect v$};
+\fill (2,1.8) circle (1.5pt) node[left]{$P$};
+\fill (4,2.8) circle (1.5pt) node[right]{$Q$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\Actividad{10}{tema}
+\begin{frame}{Operaciones con vectores}
+Sean \(\vect u=\langle u_1,u_2,u_3\rangle\), \(\vect v=\langle v_1,v_2,v_3\rangle\) y \(\lambda\in\R\).
+\[
+\begin{aligned}
+\vect u+\vect v&=\langle u_1+v_1,u_2+v_2,u_3+v_3\rangle,\\
+\vect u-\vect v&=\langle u_1-v_1,u_2-v_2,u_3-v_3\rangle,\\
+\lambda\vect u&=\langle\lambda u_1,\lambda u_2,\lambda u_3\rangle.
+\end{aligned}
+\]
+En particular, \(\vect 0=\langle0,0,0\rangle\).
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+\draw[->,thick,AzulDato] (0,0)--(2,0) node[midway,below]{$\vect u$};
+\draw[->,thick,AzulDato] (2,0)--(3,1.5) node[midway,right]{$\vect v$};
+\draw[->,thick,Acento] (0,0)--(3,1.5) node[midway,above left]{$\vect u+\vect v$};
+\draw[guia] (0,0)--(1,1.5)--(3,1.5);
+\draw[->,thick,AzulDato] (5,0)--(6.5,.5) node[above]{$\vect u$};
+\draw[->,thick,Acento] (5,-.6)--(8, .4) node[below right]{$2\vect u$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\Actividad{15}{ejemplo}
+\begin{frame}{Ejemplo: desplazamientos sucesivos}
+\textbf{Objetivo.} Determinar el desplazamiento total de un robot.
+Parte de \(P=(1,2,0)\), pasa por \(Q=(4,3,2)\) y termina en \(R=(2,5,3)\).
+\[
+\begin{aligned}
+\overrightarrow{PQ}&=\langle 3,1,2\rangle,\\
+\overrightarrow{QR}&=\langle-2,2,1\rangle,\\
+\overrightarrow{PQ}+\overrightarrow{QR}&=\langle1,3,3\rangle.
+\end{aligned}
+\]
+Directamente, \(R-P=\langle1,3,3\rangle\).
+\Clave{El desplazamiento total depende de los puntos inicial y final, no de los puntos intermedios.}
+\end{frame}
+
+\Actividad{19}{ejercicio}
+\begin{frame}{Ejercicio: operaciones y desplazamientos}
+\begin{enumerate}
+\item Sean \(\vect u=\langle2,-1,3\rangle\) y \(\vect v=\langle-1,4,0\rangle\). Calcule \(\vect u+\vect v\) y \(2\vect u-\vect v\).
+\item Un vehículo parte de \(A=(2,-1,1)\), realiza los desplazamientos \(\vect a=\langle-3,2,0\rangle\) y \(\vect b=\langle1,1,4\rangle\). Determine el punto final y el desplazamiento total.
+\end{enumerate}
+\end{frame}
+
+\Actividad{27}{solucion}
+\begin{frame}{Solución: operaciones y desplazamientos}
+\[
+\begin{aligned}
+\vect u+\vect v&=\langle1,3,3\rangle,\\
+2\vect u-\vect v&=\langle5,-6,6\rangle.
+\end{aligned}
+\]
+El desplazamiento total del vehículo es
+\(\vect a+\vect b=\langle-2,3,4\rangle\).
+Por tanto, el punto final es
+\[
+ A+(\vect a+\vect b)=(0,2,5).
+\]
+\end{frame}
+
+\Actividad{30}{tema}
+\begin{frame}{Norma y distancia}
+\begin{columns}[T]
+\column{.62\textwidth}
+La norma de un vector es su longitud:
+\[
+\norm{\vect v}=\sqrt{v_1^2+v_2^2+v_3^2}.
+\]
+La distancia entre dos puntos es
+\[
+d(P,Q)=\norm{\overrightarrow{PQ}}.
+\]
+En el plano se emplea la misma expresión con dos componentes.
+\column{.34\textwidth}
+\begin{tikzpicture}[scale=.9]
+\draw[eje,->] (0,0)--(3.5,0) node[right]{$x$};
+\draw[eje,->] (0,0)--(0,2.8) node[above]{$y$};
+\draw[guia] (3,0)--(3,2) node[midway,right]{$v_2$};
+\draw[thick,AzulDato] (0,0)--(3,0) node[midway,below]{$v_1$};
+\draw[->,very thick,Acento] (0,0)--(3,2) node[midway,above left]{$\norm{\vect v}$};
+\draw (2.8,0)--(2.8,.2)--(3,.2);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\Actividad{34}{tema}
+\begin{frame}{Vectores unitarios y paralelismo}
+Un vector es unitario si su norma es \(1\).
+Para \(\vect v\ne\vect0\), el vector
+\[
+\widehat{\vect v}=\frac{\vect v}{\norm{\vect v}}
+\]
+tiene norma \(1\) y el mismo sentido que \(\vect v\).
+\medskip
+
+Dos vectores no nulos son paralelos si uno es múltiplo escalar del otro:
+\[
+\vect u=\lambda\vect v,\qquad \lambda\ne 0.
+\]
+Si \(\lambda>0\), tienen el mismo sentido; si \(\lambda<0\), sentidos opuestos.
+\Clave{El vector cero no tiene dirección definida y no puede normalizarse.}
+\end{frame}
+
+\Actividad{38}{ejemplo}
+\begin{frame}{Ejemplo: distancia y dirección}
+\textbf{Objetivo.} Encontrar la distancia entre \(P=(1,-2,0)\) y \(Q=(3,0,1)\), y la dirección unitaria de \(P\) a \(Q\).
+\[
+\overrightarrow{PQ}=\langle2,2,1\rangle,\qquad
+d(P,Q)=\sqrt{4+4+1}=3.
+\]
+Dividimos cada componente por la norma:
+\[
+\widehat{\overrightarrow{PQ}}=\left\langle\frac23,\frac23,\frac13\right\rangle.
+\]
+Para recorrer \(6\) unidades en ese sentido, el desplazamiento es
+\(6\widehat{\overrightarrow{PQ}}=\langle4,4,2\rangle\).
+\end{frame}
+
+\Actividad{42}{ejercicio}
+\begin{frame}{Ejercicio: norma, distancia y paralelismo}
+Sean \(P=(-1,2,3)\), \(Q=(1,1,5)\) y \(\vect w=\langle-4,2,-4\rangle\).
+\begin{enumerate}
+\item Determine \(\overrightarrow{PQ}\) y \(d(P,Q)\).
+\item Encuentre el vector unitario en el sentido de \(\overrightarrow{PQ}\).
+\item Determine si \(\vect w\) y \(\overrightarrow{PQ}\) son paralelos. Si lo son, compare sus sentidos.
+\end{enumerate}
+\end{frame}
+
+\Actividad{49}{solucion}
+\begin{frame}{Solución: norma, distancia y paralelismo}
+\[
+\begin{aligned}
+\overrightarrow{PQ}&=\langle2,-1,2\rangle,\\
+d(P,Q)&=\sqrt{4+1+4}=3,\\
+\widehat{\overrightarrow{PQ}}&=\tfrac13\langle2,-1,2\rangle.
+\end{aligned}
+\]
+Como \(\vect w=-2\overrightarrow{PQ}\), los vectores son paralelos y tienen sentidos opuestos.
+\end{frame}
+
+\Actividad{52}{tema}
+\begin{frame}{Producto escalar}
+Sean \(\vect u,\vect v\in\R^3\). Definimos
+\[
+\vect u\cdot\vect v=u_1v_1+u_2v_2+u_3v_3.
+\]
+El resultado es un \textbf{escalar}, no un vector.
+\medskip
+
+Para vectores no nulos, si \(\theta\in[0,\pi]\) es el ángulo entre ellos,
+\[
+\vect u\cdot\vect v=\norm{\vect u}\norm{\vect v}\cos\theta.
+\]
+En particular,
+\[
+\vect v\cdot\vect v=\norm{\vect v}^2,\qquad
+\vect u\cdot\vect v=\vect v\cdot\vect u.
+\]
+\end{frame}
+
+\Actividad{57}{tema}
+\begin{frame}{Ángulo y ortogonalidad}
+\begin{columns}[T]
+\column{.57\textwidth}
+Para \(\vect u,\vect v\ne\vect0\),
+\[
+\theta=\arccos\left(\frac{\vect u\cdot\vect v}{\norm{\vect u}\norm{\vect v}}\right).
+\]
+\begin{itemize}
+\item Producto positivo: ángulo agudo (o cero).
+\item Producto cero: ángulo recto.
+\item Producto negativo: ángulo obtuso (o \(\pi\)).
+\end{itemize}
+\column{.39\textwidth}
+\begin{tikzpicture}[scale=.85]
+\draw[->,thick,AzulDato] (0,0)--(2.8,0) node[right]{$\vect u$};
+\draw[->,thick,Acento] (0,0)--(1.5,2) node[above]{$\vect v$};
+\draw[GrisGuia] (.65,0) arc (0:53.13:.65) node[midway,right]{$\theta$};
+\end{tikzpicture}
+\end{columns}
+\Clave{Dos vectores no nulos son perpendiculares si y solo si su producto escalar es cero.}
+\end{frame}
+
+\Actividad{62}{ejemplo}
+\begin{frame}{Ejemplo: ángulo entre dos direcciones}
+\textbf{Objetivo.} Determinar el ángulo entre
+\(\vect u=\langle1,2,2\rangle\) y \(\vect v=\langle2,1,-2\rangle\).
+\[
+\vect u\cdot\vect v=2+2-4=0,\qquad
+\norm{\vect u}=\norm{\vect v}=3.
+\]
+Luego,
+\[
+\theta=\arccos(0)=\frac{\pi}{2}.
+\]
+Los vectores son perpendiculares. No es necesario calcular las normas para decidir ortogonalidad cuando el producto escalar es cero y ambos vectores son no nulos.
+\end{frame}
+
+\Actividad{66}{ejercicio}
+\begin{frame}{Ejercicio: ángulos y parámetros}
+\begin{enumerate}
+\item Dados \(\vect u=\langle1,1,0\rangle\) y \(\vect v=\langle1,0,1\rangle\), determine su ángulo.
+\item Encuentre todos los valores de \(\alpha\in\R\) para que \(\langle1,-1,\alpha\rangle\) y \(\langle-2,-\alpha,4\rangle\) sean perpendiculares.
+\end{enumerate}
+\end{frame}
+
+\Actividad{75}{solucion}
+\begin{frame}{Solución: ángulos y parámetros}
+\[
+\vect u\cdot\vect v=1,\quad \norm{\vect u}=\norm{\vect v}=\sqrt2
+\quad\Rightarrow\quad
+\theta=\arccos(1/2)=\frac{\pi}{3}.
+\]
+Para la segunda parte,
+\[
+-2+\alpha+4\alpha=0
+\quad\Rightarrow\quad
+\boxed{\alpha=\frac25}.
+\]
+Ambos vectores son no nulos para ese valor.
+\end{frame}
+
+\Actividad{78}{tema}
+\begin{frame}{Componente escalar y proyección vectorial}
+\begin{columns}[T]
+\column{.59\textwidth}
+¿Cuánto de \(\vect u\) apunta en el sentido de \(\vect v\ne\vect0\)?
+\[
+\operatorname{comp}_{\vect v}\vect u
+=\frac{\vect u\cdot\vect v}{\norm{\vect v}}.
+\]
+Esta componente es un escalar con signo.
+La proyección vectorial es
+\[
+\boxed{\proj_{\vect v}\vect u=
+\frac{\vect u\cdot\vect v}{\norm{\vect v}^{2}}\vect v.}
+\]
+\column{.37\textwidth}
+\begin{tikzpicture}[scale=.84]
+\draw[eje,->] (-.3,0)--(4.3,0);
+\draw[->,thick,AzulDato] (0,0)--(3.7,0) node[below right]{$\vect v$};
+\draw[->,very thick,Acento] (0,0)--(2.1,2) node[above]{$\vect u$};
+\draw[guia] (2.1,2)--(2.1,0);
+\draw[->,very thick,TintaMatematica] (0,0)--(2.1,0) node[midway,below]{$\proj_{\vect v}\vect u$};
+\draw (1.9,0)--(1.9,.2)--(2.1,.2);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\Actividad{83}{tema}
+\begin{frame}{Descomposición ortogonal}
+Para proyectar \(\vect u\) sobre un vector no nulo \(\vect v\):
+\begin{enumerate}
+\item Calcular \(\vect u\cdot\vect v\) y \(\vect v\cdot\vect v\).
+\item Multiplicar \(\vect v\) por el cociente de esos escalares.
+\item Si se requiere la componente perpendicular, restar la proyección a \(\vect u\).
+\end{enumerate}
+\[
+\vect u=\underbrace{\proj_{\vect v}\vect u}_{\text{paralela}}+
+\underbrace{(\vect u-\proj_{\vect v}\vect u)}_{\text{perpendicular}}.
+\]
+La magnitud de la proyección es \(\left|\operatorname{comp}_{\vect v}\vect u\right|\); no puede ser negativa.
+\end{frame}
+
+\Actividad{87}{ejemplo}
+\begin{frame}{Ejemplo: componente de una fuerza}
+\textbf{Objetivo.} Determinar la parte de la fuerza \(\vect F=\langle6,2,3\rangle\) N que actúa en la dirección de \(\vect d=\langle1,2,2\rangle\).
+\[
+\vect F\cdot\vect d=6+4+6=16,\qquad
+\norm{\vect d}=3.
+\]
+La componente escalar y la proyección son
+\[
+\operatorname{comp}_{\vect d}\vect F=\frac{16}{3}\ \mathrm N,\qquad
+\proj_{\vect d}\vect F=\frac{16}{9}\langle1,2,2\rangle\ \mathrm N.
+\]
+La magnitud de la fuerza proyectada es \(16/3\) N y apunta en el sentido de \(\vect d\).
+\end{frame}
+
+\Actividad{92}{ejercicio}
+\begin{frame}{Ejercicio: proyecciones}
+Sean \(\vect u=\langle3,-2,1\rangle\) y \(\vect v=\langle1,1,2\rangle\).
+\begin{enumerate}
+\item Calcule \(\vect u\cdot\vect v\).
+\item Determine la componente escalar y la proyección vectorial de \(\vect u\) sobre \(\vect v\).
+\item Determine \(\vect w=\vect u-\proj_{\vect v}\vect u\) y compruebe que \(\vect w\) es ortogonal a \(\vect v\).
+\end{enumerate}
+\end{frame}
+
+\Actividad{100}{solucion}
+\begin{frame}{Solución: proyecciones}
+\[
+\vect u\cdot\vect v=3,\quad \norm{\vect v}=\sqrt6,\qquad
+\operatorname{comp}_{\vect v}\vect u=\frac3{\sqrt6}.
+\]
+\[
+\proj_{\vect v}\vect u=\tfrac12\langle1,1,2\rangle
+=\left\langle\tfrac12,\tfrac12,1\right\rangle.
+\]
+La componente perpendicular es
+\[
+\vect w=\left\langle\tfrac52,-\tfrac52,0\right\rangle,\qquad
+\vect w\cdot\vect v=\tfrac52-\tfrac52=0.
+\]
+\end{frame}
+
+\Actividad{103}{tema}
+\begin{frame}{Síntesis: herramientas para trabajar con vectores}
+\[
+\begin{array}{ll}
+\text{Desplazamiento} & \overrightarrow{PQ}=Q-P\\[2pt]
+\text{Norma} & \norm{\vect v}=\sqrt{\vect v\cdot\vect v}\\[2pt]
+\text{Distancia} & d(P,Q)=\norm{\overrightarrow{PQ}}\\[2pt]
+\text{Dirección unitaria} & \widehat{\vect v}=\vect v/\norm{\vect v}\\[2pt]
+\text{Ángulo} & \theta=\arccos(\vect u\cdot\vect v/(\norm{\vect u}\norm{\vect v}))\\[2pt]
+\text{Proyección} & \proj_{\vect v}\vect u=(\vect u\cdot\vect v/\norm{\vect v}^2)\vect v
+\end{array}
+\]
+Para normalizar o proyectar, el vector del denominador debe ser no nulo.
+\end{frame}
+
+\Actividad{107}{tarea}
+\begin{frame}{Ejercicio propuesto}
+Dados \(P=(1,0,2)\), \(Q=(3,2,1)\) y \(R=(0,1,3)\):
+\begin{enumerate}
+\item Determine \(\overrightarrow{PQ}\) y \(\overrightarrow{PR}\).
+\item Calcule las distancias \(d(P,Q)\) y \(d(P,R)\).
+\item Determine el ángulo \(\angle QPR\).
+\item Calcule la proyección de \(\overrightarrow{PQ}\) sobre \(\overrightarrow{PR}\) y su magnitud.
+\end{enumerate}
+\end{frame}
+
+\Actividad{110}{tema}
+\begin{frame}{Lectura y próxima clase}
+Larson y Edwards, \emph{Cálculo 2 de varias variables}, novena edición:
+\begin{itemize}
+\item 11.1 Vectores en el plano (p. 764).
+\item 11.2 Coordenadas y vectores en el espacio (p. 775).
+\item 11.3 El producto escalar de dos vectores (p. 783).
+\end{itemize}
+\medskip
+En la próxima clase estudiaremos el producto vectorial y las ecuaciones de rectas y planos en el espacio.
+\end{frame}
+\end{document}
