@@ -1,0 +1,498 @@
+\input{plantillas/beamer/base.tex}
+\title[Clase 02]{Clase 02: Producto vectorial, rectas y planos}
+\begin{document}
+\Actividad{0}{tema}
+\begin{frame}\titlepage\end{frame}
+
+\Actividad{0}{tema}
+\begin{frame}{De los vectores a la geometría del espacio}
+Dos vigas de una estructura se unen en un punto. Sus direcciones determinan un plano; ¿cómo podemos encontrar una dirección perpendicular a ambas?
+
+\medskip
+\textbf{Activación.} Dados \(\vec u=\langle1,2,0\rangle\) y \(\vec v=\langle2,-1,1\rangle\), calcule \(\vec u\cdot\vec v\). ¿Son perpendiculares?
+
+\medskip
+Al finalizar la clase podremos calcular productos vectoriales, construir rectas y planos, e identificar intersecciones y relaciones de paralelismo y perpendicularidad.
+\end{frame}
+
+\Actividad{5}{tema}
+\begin{frame}{Producto vectorial en el espacio}
+Sean \(\vec u,\vec v\in\R^3\). Definimos
+\[
+\boxed{\vec u\times\vec v=
+\langle u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1\rangle.}
+\]
+Una forma de recordar el cálculo es
+\[
+\vec u\times\vec v=
+\begin{vmatrix}
+\vec i&\vec j&\vec k\\
+u_1&u_2&u_3\\
+v_1&v_2&v_3
+\end{vmatrix}.
+\]
+Aquí \(\vec i,\vec j,\vec k\) son los vectores unitarios de los ejes. El resultado es un \textbf{vector}, no un escalar.
+\end{frame}
+
+\Actividad{8}{tema}
+\begin{frame}{Interpretación geométrica}
+\begin{columns}[T]
+\column{.56\textwidth}
+El producto vectorial es ortogonal a ambos factores. Para vectores no nulos,
+\[
+\norm{\vec u\times\vec v}=\norm{\vec u}\norm{\vec v}\sin\theta.
+\]
+Es el área del paralelogramo generado por los vectores. El sentido se obtiene con la regla de la mano derecha.
+\column{.39\textwidth}
+\begin{tikzpicture}[scale=.85]
+\fill[FondoDato] (0,0)--(3,0)--(4,1.2)--(1,1.2)--cycle;
+\draw[guia] (3,0)--(4,1.2)--(1,1.2);
+\draw[->,very thick,AzulDato] (0,0)--(3,0) node[below]{$\vec u$};
+\draw[->,very thick,AzulDato] (0,0)--(1,1.2) node[above right]{$\vec v$};
+\draw[->,very thick,Acento] (0,0)--(0,3) node[above]{$\vec u\times\vec v$};
+\end{tikzpicture}
+\end{columns}
+\(\vec v\times\vec u=-(\vec u\times\vec v)\). Para vectores no nulos, el producto es cero si y solo si son paralelos.
+\end{frame}
+
+\Actividad{12}{ejemplo}
+\begin{frame}{Ejemplo: encontrar un vector normal}
+\textbf{Objetivo.} Encontrar un vector perpendicular a
+\(\vec u=\langle1,2,0\rangle\) y \(\vec v=\langle2,-1,1\rangle\).
+\[
+\vec u\times\vec v
+=\begin{vmatrix}\vec i&\vec j&\vec k\\1&2&0\\2&-1&1\end{vmatrix}
+=\langle2,-1,-5\rangle.
+\]
+Comprobamos:
+\[
+\langle2,-1,-5\rangle\cdot\vec u=2-2=0,\quad
+\langle2,-1,-5\rangle\cdot\vec v=4+1-5=0.
+\]
+Por tanto, \(\langle2,-1,-5\rangle\) es perpendicular a ambas direcciones.
+\end{frame}
+
+\Actividad{16}{ejemplo}
+\begin{frame}{Ejemplo: área de un triángulo en el espacio}
+\textbf{Problema.} Calcule el área del triángulo de vértices
+\(P=(1,0,0)\), \(Q=(3,0,0)\), \(R=(1,2,1)\).
+\[
+\overrightarrow{PQ}=\langle2,0,0\rangle,\quad
+\overrightarrow{PR}=\langle0,2,1\rangle.
+\]
+\[
+\overrightarrow{PQ}\times\overrightarrow{PR}
+=\langle0,-2,4\rangle.
+\]
+El triángulo ocupa la mitad del paralelogramo:
+\[
+A=\frac12\norm{\langle0,-2,4\rangle}
+=\frac{\sqrt{20}}2=\sqrt5.
+\]
+\end{frame}
+
+\Actividad{19}{ejercicio}
+\begin{frame}{Ejercicio: producto vectorial y normalización}
+Sean \(\vec u=\langle1,0,2\rangle\), \(\vec v=\langle0,2,1\rangle\).
+\begin{enumerate}
+\item Calcule \(\vec u\times\vec v\).
+\item Encuentre un vector de norma \(3\) perpendicular a ambos.
+\item Calcule el área del paralelogramo que generan.
+\end{enumerate}
+\end{frame}
+
+\Actividad{25}{solucion}
+\begin{frame}{Solución: producto vectorial y normalización}
+\[
+\vec n=\vec u\times\vec v=\langle-4,-1,2\rangle,\qquad
+\norm{\vec n}=\sqrt{21}.
+\]
+Un vector de norma \(3\) perpendicular a ambos es
+\[
+\vec w=\frac{3}{\sqrt{21}}\langle-4,-1,2\rangle.
+\]
+También \(-\vec w\) satisface las condiciones.
+\[
+A=\norm{\vec n}=\sqrt{21}.
+\]
+\end{frame}
+
+\Actividad{28}{tema}
+\begin{frame}{Rectas: punto y vector director}
+\begin{columns}[T]
+\column{.59\textwidth}
+Una recta queda determinada por un punto \(P_0=(x_0,y_0,z_0)\) y un vector director \(\vec d\ne\vec 0\).
+\[
+\boxed{(x,y,z)=P_0+t\vec d,\quad t\in\R.}
+\]
+Si conocemos dos puntos distintos \(P,Q\), podemos usar \(\vec d=\overrightarrow{PQ}\).
+\column{.36\textwidth}
+\begin{tikzpicture}[scale=.85]
+\draw[eje] (-.4,.1)--(4.1,2.8);
+\fill[AzulDato] (1,.94) circle (2pt) node[above left]{$P_0$};
+\draw[->,very thick,Acento] (1,.94)--(2.5,1.84) node[midway,below right]{$\vec d$};
+\node at (3.8,3.05) {$L$};
+\end{tikzpicture}
+\end{columns}
+Un punto pertenece a la recta si existe un mismo valor de \(t\) que produce sus tres coordenadas.
+\end{frame}
+
+\Actividad{31}{tema}
+\begin{frame}{Representaciones de una recta}
+Si \(\vec d=\langle a,b,c\rangle\), la forma paramétrica es
+\[
+x=x_0+at,\qquad y=y_0+bt,\qquad z=z_0+ct,\qquad t\in\R.
+\]
+Cuando \(a,b,c\ne0\), la forma simétrica es
+\[
+\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}.
+\]
+Si una componente del director es cero, no se divide por ella. Por ejemplo, si \(b=0\), se conserva \(y=y_0\).
+\Clave{Multiplicar el vector director por un escalar no nulo no cambia la recta.}
+\end{frame}
+
+\Actividad{35}{ejemplo}
+\begin{frame}{Ejemplo: recta por dos puntos}
+\textbf{Problema.} Encuentre las tres formas de la recta por \(P=(0,-1,3)\) y \(Q=(2,-1,1)\).
+\[
+\vec d=\overrightarrow{PQ}=\langle2,0,-2\rangle.
+\]
+Usamos el director equivalente \(\langle1,0,-1\rangle\):
+\[
+(x,y,z)=(0,-1,3)+t\langle1,0,-1\rangle,\quad t\in\R.
+\]
+\[
+x=t,\quad y=-1,\quad z=3-t;
+\qquad x=3-z,\quad y=-1.
+\]
+La componente \(y\) es constante: no aparece un cociente con denominador cero.
+\end{frame}
+
+\Actividad{39}{ejemplo}
+\begin{frame}{Ejemplo: recta paralela por un punto}
+\textbf{Problema.} Encuentre la recta que pasa por \(P=(2,1,-1)\) y es paralela a
+\[
+\frac{x-1}{2}=2-y=z+3.
+\]
+Igualamos cada expresión a \(t\):
+\[
+x=1+2t,\quad y=2-t,\quad z=-3+t.
+\]
+El director es \(\vec d=\langle2,-1,1\rangle\). Por tanto, la recta buscada es
+\[
+(x,y,z)=(2,1,-1)+s\langle2,-1,1\rangle,\quad s\in\R.
+\]
+Conserva la dirección y pasa por el punto solicitado.
+\end{frame}
+
+\Actividad{42}{ejercicio}
+\begin{frame}{Ejercicio: recta y pertenencia}
+Encuentre una ecuación vectorial y las ecuaciones paramétricas de la recta que pasa por \(A=(1,2,-1)\) y \(B=(3,1,3)\).
+
+\medskip
+Determine si los siguientes puntos pertenecen a ella:
+\[
+C=(5,0,7),\qquad D=(5,1,7).
+\]
+Justifique mediante el parámetro.
+\end{frame}
+
+\Actividad{48}{solucion}
+\begin{frame}{Solución: recta y pertenencia}
+\[
+\vec d=\overrightarrow{AB}=\langle2,-1,4\rangle,\qquad
+(x,y,z)=(1,2,-1)+t\vec d.
+\]
+\[
+x=1+2t,\quad y=2-t,\quad z=-1+4t,\quad t\in\R.
+\]
+Para \(C\), \(t=2\) satisface las tres ecuaciones. Por tanto \(C\in L\).
+
+Para \(D\), la coordenada \(x=5\) exige \(t=2\), pero entonces \(y=0\ne1\). Así \(D\notin L\).
+\end{frame}
+
+\Actividad{51}{tema}
+\begin{frame}{Planos: punto y vector normal}
+\begin{columns}[T]
+\column{.59\textwidth}
+Un plano queda determinado por un punto \(P_0=(x_0,y_0,z_0)\) y un vector normal \(\vec n=\langle a,b,c\rangle\ne\vec0\).
+
+Para cada punto \(P=(x,y,z)\) del plano,
+\[
+\vec n\cdot\overrightarrow{P_0P}=0.
+\]
+\[
+\boxed{a(x-x_0)+b(y-y_0)+c(z-z_0)=0.}
+\]
+\column{.36\textwidth}
+\begin{tikzpicture}[scale=.83]
+\filldraw[draw=AzulDato,fill=FondoDato] (0,0)--(3,0)--(4,1.5)--(1,1.5)--cycle;
+\fill (1.5,.6) circle (2pt) node[below]{$P_0$};
+\fill (3.1,1.1) circle (2pt) node[above right]{$P$};
+\draw[->,thick,AzulDato] (1.5,.6)--(3.1,1.1);
+\draw[->,very thick,Acento] (1.5,.6)--(1.5,3) node[above]{$\vec n$};
+\end{tikzpicture}
+\end{columns}
+Forma general: \(ax+by+cz=d\), donde \(d=ax_0+by_0+cz_0\).
+\end{frame}
+
+\Actividad{55}{tema}
+\begin{frame}{Plano determinado por tres puntos}
+Dados tres puntos \(P,Q,R\) no colineales:
+\begin{enumerate}
+\item Calcular \(\overrightarrow{PQ}\) y \(\overrightarrow{PR}\).
+\item Calcular \(\vec n=\overrightarrow{PQ}\times\overrightarrow{PR}\).
+\item Sustituir \(\vec n\) y \(P\) en la ecuación punto-normal.
+\end{enumerate}
+Si el producto vectorial es cero, los puntos son colineales y no determinan un plano único.
+\medskip
+
+También podemos usar dos direcciones no paralelas contenidas en un plano y calcular su producto vectorial.
+\end{frame}
+
+\Actividad{59}{ejemplo}
+\begin{frame}{Ejemplo: plano por tres puntos}
+\textbf{Problema.} Determine el plano que pasa por \(P=(1,0,1)\), \(Q=(2,1,1)\), \(R=(1,1,2)\).
+\[
+\overrightarrow{PQ}=\langle1,1,0\rangle,\quad
+\overrightarrow{PR}=\langle0,1,1\rangle.
+\]
+\[
+\vec n=\overrightarrow{PQ}\times\overrightarrow{PR}=\langle1,-1,1\rangle.
+\]
+Con \(P\), la ecuación punto-normal es
+\[
+(x-1)-y+(z-1)=0
+\quad\Rightarrow\quad \boxed{x-y+z=2.}
+\]
+Los tres puntos satisfacen esta ecuación.
+\end{frame}
+
+\Actividad{63}{ejemplo}
+\begin{frame}{Ejemplo: plano que contiene una recta y un punto}
+\textbf{Problema.} Encuentre el plano que contiene
+\(L:(x,y,z)=(1,0,0)+t\langle1,1,0\rangle\)
+y el punto \(Q=(1,0,2)\).
+
+Tomamos \(P=(1,0,0)\in L\), \(\vec d=\langle1,1,0\rangle\) y
+\(\overrightarrow{PQ}=\langle0,0,2\rangle\).
+\[
+\vec n=\vec d\times\overrightarrow{PQ}
+=\langle2,-2,0\rangle.
+\]
+Con la normal equivalente \(\langle1,-1,0\rangle\):
+\[
+(x-1)-y=0\quad\Rightarrow\quad \boxed{x-y=1.}
+\]
+El plano contiene toda la recta y el punto \(Q\).
+\end{frame}
+
+\Actividad{67}{ejercicio}
+\begin{frame}{Ejercicio: construcción de un plano}
+Sean \(A=(0,1,0)\), \(B=(2,1,1)\), \(C=(0,3,1)\).
+\begin{enumerate}
+\item Calcule dos vectores contenidos en el plano.
+\item Determine un vector normal.
+\item Encuentre una ecuación general del plano.
+\item Decida si \(D=(2,3,2)\) pertenece al plano.
+\end{enumerate}
+\end{frame}
+
+\Actividad{73}{solucion}
+\begin{frame}{Solución: construcción de un plano}
+\[
+\overrightarrow{AB}=\langle2,0,1\rangle,\qquad
+\overrightarrow{AC}=\langle0,2,1\rangle.
+\]
+\[
+\vec n=\langle-2,-2,4\rangle
+\quad\text{(equivalente a }\langle1,1,-2\rangle\text{)}.
+\]
+Usando \(A\):
+\[
+x+(y-1)-2z=0\quad\Rightarrow\quad \boxed{x+y-2z=1.}
+\]
+En \(D=(2,3,2)\), \(2+3-4=1\). Luego \(D\) pertenece al plano.
+\end{frame}
+
+\Actividad{76}{tema}
+\begin{frame}{Posiciones relativas de rectas y planos}
+Sean dos rectas con directores \(\vec d_1,\vec d_2\ne\vec0\).
+\begin{itemize}
+\item Directores paralelos: rectas paralelas distintas o coincidentes.
+\item Directores no paralelos: se cortan si existe un punto común; si no, son alabeadas.
+\item Rectas perpendiculares: se cortan y sus directores tienen producto escalar cero.
+\end{itemize}
+Sean dos planos con normales \(\vec n_1,\vec n_2\ne\vec0\).
+\begin{itemize}
+\item Normales paralelas: planos paralelos distintos o coincidentes.
+\item Normales no paralelas: se cortan en una recta.
+\item Planos perpendiculares: \(\vec n_1\cdot\vec n_2=0\).
+\end{itemize}
+\end{frame}
+
+\Actividad{79}{tema}
+\begin{frame}{Ángulo entre planos e intersección}
+El ángulo menor entre dos planos es \(\theta\in[0,\pi/2]\):
+\[
+\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}
+{\norm{\vec n_1}\norm{\vec n_2}}.
+\]
+Para encontrar la recta de intersección de planos no paralelos:
+\begin{enumerate}
+\item Hallar \(\vec d=\vec n_1\times\vec n_2\ne\vec0\).
+\item Resolver ambas ecuaciones para encontrar un punto común \(P_0\).
+\item Escribir \(L:(x,y,z)=P_0+t\vec d\), \(t\in\R\).
+\end{enumerate}
+El director debe ser perpendicular a ambas normales.
+\end{frame}
+
+\Actividad{83}{ejemplo}
+\begin{frame}{Ejemplo: intersección y ángulo entre planos}
+\textbf{Problema.} Considere \(\Pi_1:x+y=2\), \(\Pi_2:y+z=3\).
+\[
+\vec n_1=\langle1,1,0\rangle,\qquad
+\vec n_2=\langle0,1,1\rangle,\quad
+\vec d=\vec n_1\times\vec n_2=\langle1,-1,1\rangle.
+\]
+Con \(y=0\), obtenemos \(x=2\), \(z=3\). Luego
+\[
+L:(x,y,z)=(2,0,3)+t\langle1,-1,1\rangle,\quad t\in\R.
+\]
+Además,
+\[
+\cos\theta=\frac{|1|}{\sqrt2\sqrt2}=\frac12,\qquad
+\theta=\frac{\pi}{3}.
+\]
+\end{frame}
+
+\Actividad{87}{tema}
+\begin{frame}{Intersección de una recta con un plano}
+Para \(L:(x,y,z)=P_0+t\vec d\) y \(\Pi:ax+by+cz=k\), sea \(\vec n=\langle a,b,c\rangle\).
+Sustituimos las coordenadas de la recta en la ecuación del plano.
+\[
+\vec n\cdot P_0+t(\vec n\cdot\vec d)=k.
+\]
+Aquí \(P_0\) se interpreta mediante su vector de posición.
+\begin{itemize}
+\item Si \(\vec n\cdot\vec d\ne0\), existe una intersección única.
+\item Si \(\vec n\cdot\vec d=0\) y \(P_0\in\Pi\), la recta está contenida en el plano.
+\item Si \(\vec n\cdot\vec d=0\) y \(P_0\notin\Pi\), no se intersectan.
+\end{itemize}
+La recta es perpendicular al plano si su director es paralelo a la normal.
+\end{frame}
+
+\Actividad{90}{ejemplo}
+\begin{frame}{Ejemplo: intersección recta-plano}
+\textbf{Problema.} Intersecte \(L:(x,y,z)=(1,0,2)+t\langle1,2,-1\rangle\) con \(\Pi:x+y+z=7\).
+\[
+(1+t)+2t+(2-t)=7
+\quad\Rightarrow\quad 3+2t=7.
+\]
+Así, \(t=2\), y el punto común es
+\[
+\boxed{P=(3,4,0).}
+\]
+La intersección es única porque la ecuación para \(t\) tiene solución única. Además \(3+4+0=7\).
+\end{frame}
+
+\Actividad{93}{ejercicio}
+\begin{frame}{Ejercicio: intersección y ángulo}
+Considere \(\Pi_1:x+z=4\) y \(\Pi_2:x+y=2\).
+\begin{enumerate}
+\item Calcule un vector director de su recta de intersección.
+\item Halle un punto común y escriba la recta en forma vectorial.
+\item Determine el ángulo menor entre los planos.
+\end{enumerate}
+\end{frame}
+
+\Actividad{100}{solucion}
+\begin{frame}{Solución: intersección y ángulo}
+\[
+\vec n_1=\langle1,0,1\rangle,\quad
+\vec n_2=\langle1,1,0\rangle,\quad
+\vec d=\langle-1,1,1\rangle.
+\]
+Con \(x=0\), se obtiene \(P_0=(0,2,4)\).
+\[
+L:(x,y,z)=(0,2,4)+t\langle-1,1,1\rangle,\quad t\in\R.
+\]
+\[
+\cos\theta=\frac{1}{\sqrt2\sqrt2}=\frac12
+\quad\Rightarrow\quad \theta=\frac{\pi}{3}.
+\]
+\end{frame}
+
+\Actividad{103}{tema}
+\begin{frame}{Síntesis: qué información necesitamos}
+\[
+\begin{array}{ll}
+\text{Normal a dos direcciones} & \vec n=\vec u\times\vec v\\[3pt]
+\text{Recta} & (x,y,z)=P_0+t\vec d\\[3pt]
+\text{Plano} & a(x-x_0)+b(y-y_0)+c(z-z_0)=0\\[3pt]
+\text{Intersección de planos} & \vec d=\vec n_1\times\vec n_2\\[3pt]
+\text{Ángulo entre planos} &
+\cos\theta=|\vec n_1\cdot\vec n_2|/(\norm{\vec n_1}\norm{\vec n_2})
+\end{array}
+\]
+\Clave{Distinguir siempre un vector director (contenido en una recta o plano) de un vector normal (perpendicular al plano).}
+\end{frame}
+
+\Actividad{106}{tarea}
+\begin{frame}{Ejercicios propuestos: producto vectorial}
+\begin{enumerate}
+\item Calcule \(\langle1,-2,3\rangle\times\langle2,1,0\rangle\) y verifique su ortogonalidad.
+\item Encuentre un vector de norma \(3\) perpendicular a \(\langle1,-4,0\rangle\) y \(\langle2,0,-7\rangle\).
+\item Calcule el área del triángulo de vértices \((0,0,1)\), \((2,1,1)\) y \((1,0,3)\).
+\end{enumerate}
+\end{frame}
+
+\Actividad{107}{tarea}
+\begin{frame}{Ejercicios propuestos: rectas}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item Encuentre una recta por \(P=(0,-1,3)\) y \(Q=(1/2,-1,2)\), en forma vectorial, paramétrica y simétrica cuando corresponda.
+\item Halle la recta paralela a \((x-1)/2=2-y=-z+3\) que pasa por \((-1,3,4)\).
+\item Determine si las rectas
+\[
+L_1:(x,y,z)=(0,0,0)+t\langle1,1,0\rangle,\quad
+L_2:(x,y,z)=(1,0,1)+s\langle1,-1,0\rangle
+\]
+se intersectan, son paralelas o son alabeadas. ¿Sus directores son ortogonales?
+\end{enumerate}
+\end{frame}
+
+\Actividad{108}{tarea}
+\begin{frame}{Ejercicios propuestos: planos}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item Encuentre el plano que pasa por \((1,2,-3)\) y es perpendicular a los planos \(2x-y+3z=1\), \(x+2y+z=0\).
+\item Determine un plano que contiene la recta
+\((x,y,z)=(1,-2,2)+t\langle1,-1,3\rangle\)
+y el punto \((-1,1,2)\).
+\item Calcule el ángulo menor entre \(2x-y-2z+5=0\) y \(4x+8y+z-3=0\).
+\end{enumerate}
+\end{frame}
+
+\Actividad{109}{tarea}
+\begin{frame}{Ejercicios propuestos: intersecciones}
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item Encuentre la recta de intersección de \(x+y+z=1\) y \(4x-y+2z=7\).
+\item Determine la intersección de la recta
+\((x,y,z)=(1,2,0)+t\langle1,-1,2\rangle\) con \(x+2y+z=7\).
+\item \textbf{Desafío.} Dados \(L:(x,y,z)=(1,0,0)+t\langle1,1,0\rangle\) y \(P=(3,0,0)\), encuentre la recta que pasa por \(P\), corta a \(L\) y es perpendicular a ella. Determine el punto de intersección.
+\end{enumerate}
+\end{frame}
+
+\Actividad{110}{tema}
+\begin{frame}{Lectura y próxima clase}
+Larson y Edwards, \emph{Cálculo 2 de varias variables}, novena edición:
+\begin{itemize}
+\item 11.4 El producto vectorial de dos vectores en el espacio (p. 792).
+\item 11.5 Rectas y planos en el espacio (p. 800).
+\end{itemize}
+\medskip
+En la próxima clase estudiaremos funciones vectoriales, parametrizaciones de curvas, límites, continuidad y derivadas.
+\end{frame}
+\end{document}

@@ -9,12 +9,13 @@ Material docente y estudiantil en desarrollo. El programa oficial rige los conte
 | Clase | Tema | Fuente | PDF |
 |---|---|---|---|
 | 01 | Vectores en el plano y espacio | [LaTeX](clases/unidad_01/c01/presentacion.tex) | [PDF](material_compilado/presentaciones/c01.pdf) |
+| 02 | Producto vectorial, rectas y planos | [LaTeX](clases/unidad_01/c02/presentacion.tex) | PDF en compilación |
 
 - [Planificación semanal](planificacion/contenidos.md)
 - [Convenciones de elaboración](AGENTS.md)
 - [Compilaciones de GitHub Actions](https://github.com/rsgenus1/Multivariable_Calculus/actions)
 
-La clase 01 es una propuesta para revisión docente. Las demás clases, apuntes, guías, plantillas y syllabus actualizado están pendientes.
+Las clases 01 y 02 están pendientes de validación docente. Las demás clases, apuntes, guías, plantillas y syllabus actualizado están pendientes.
 
 ## Estructura y compilación
 
